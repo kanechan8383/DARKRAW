@@ -253,7 +253,7 @@ Masks cover subject, sky, background and brush, plus linear, radial, luminance a
 
 ### Light
 - **Backlight rebuilt**: subject, hair and background bloom in separate layers, face light and glow independently adjustable
-- **Portrait Light**: five patterns — none, side backlight, face light, Rembrandt, butterfly — with strength, rim light, hair light and ambient warmth
+- **Lighting Assistant**: five patterns — none, side backlight, face light, Rembrandt, butterfly — with strength, rim light, hair light and ambient warmth
 - **Soft Focus**: softens highlights only, leaving shadows and midtones untouched
 
 ### Masks
