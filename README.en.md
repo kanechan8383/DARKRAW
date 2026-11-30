@@ -7,11 +7,11 @@
 
 # DARKRAW
 
-**Built from a photographer's point of view — RAW editing, liquify, skin retouch and color grading in one window**
+**Built from a photographer's point of view — AI enhancement, RAW editing, liquify, skin retouch and color grading in one window**
 
-*Fast RAW editing · Liquify · Skin retouch · Color grading — built in pure Rust*
+*Fast RAW editing · AI denoise / sharpen / upscale · Liquify · Skin retouch · Color grading — built in pure Rust*
 
-![Version](https://img.shields.io/badge/version-0.7.0-4b8bf5)
+![Version](https://img.shields.io/badge/version-0.8.5-4b8bf5)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64%20%7C%20macOS%20(Apple%20Silicon)-lightgrey)
 ![Rust](https://img.shields.io/badge/built%20with-Rust-orange)
 
@@ -25,134 +25,260 @@
 
 DARKRAW is a desktop RAW processing application developed independently by a photographer. The problem it solves is very specific: **retouching a single portrait RAW usually means bouncing between three or four applications** — one to decode and grade, one to liquify, one to retouch skin, then back to the first one for another grading pass. DARKRAW folds all of these steps into one workflow, so you can open a file and finish the whole job in a single window.
 
+The 0.8 series brings AI into that workflow: a unified AI panel handles denoise, sharpen and upscale; portrait detection has been rebuilt around calibratable landmarks; face-shape, skin-tone and skin-retouch presets all write to underlying parameters you can keep tuning; and the light side — backlight, face light, soft focus — plus Color Clone, which learns a palette from a reference photo, have been rebuilt as well.
+
 Speed is the first priority: multi-core scheduling and the graphics pipeline are tuned for real retouching workloads, and on most hardware they will saturate the available compute, keeping color grading and liquify feedback as close to real time as possible.
 
-> From 0.1 to 0.7, everything was developed single-handedly by me.
+> From 0.1 to 0.8.5, everything was developed single-handedly by me.
 
-## What's new in 0.7.0
+## What's new across 0.8 (0.8.0 → 0.8.5)
 
 | Update | Description |
 | --- | --- |
-| **First macOS release** | Native Apple Silicon build, runs directly on M-series chips (Intel Macs are not supported yet) |
-| **Fujifilm digital film color** | A new Fujifilm digital film look in the color presets — classic film tonality in one click |
-| **Portrait Light** | Relight a subject's face in post and rebuild the light hierarchy across facial features |
-| **Body detection is here** | Automatically detects hands, waist and legs for more precise, less effortful liquify |
-| **Performance improvements** | Rewritten multi-core scheduling and graphics pipeline, now saturating most hardware |
+| **Unified AI panel** | Denoise, sharpen and upscale live in one panel, each with its own toggle and instant preview |
+| **AI upscaling** | Real-ESRGAN x4plus and BSRGAN built in, 2× / 3× / 4×; tiled inference caps VRAM peaks, and results are written as 16-bit TIFF linear copies and auto-stacked |
+| **Portrait detection rebuilt** | YuNet face detection, 458 points quantized to 68 landmarks + 3 hairline points; landmarks can be dragged to calibrate, and multi-person shots get per-person Face n / Body n targets |
+| **Skin tone presets** | 9 swatches map to four underlying channels — bright, whiten, warmth and tint — so you can keep tuning with sliders; "extend to body" spreads the same values from face to skin |
+| **Face shape presets** | 8 presets write 7 contour parameters and 13 feature-ratio parameters at once, complementing automatic face liquify |
+| **GPU neural operators** | Convolution, activation and normalization run AI denoise mainly on the GPU, with automatic fallback to CPU when no device is available |
+| **Backlight rebuilt** (0.8.0) | Subject, hair and background bloom handled in separate layers, plus face light and group-shot support |
+| **Soft Focus** (0.8.0) | Softens highlights only — shadows and midtones stay untouched |
+| **Color Clone** (0.8.0) | Learns a palette from any reference photo, 9 nameable slots, palette learned before exposure adjustments |
+| **Batch** (0.8.0) | Exclusive run mode with a progress card; cancel one item or all, with per-photo automation strength |
+
+## Changelog
+
+### v0.8.5
+
+1. A new unified AI panel, adding three AI capabilities: denoise, sharpen and upscale.
+2. AI upscaling ships two super-resolution models, Real-ESRGAN x4plus and BSRGAN, making full use of GPU compute. It supports 2×, 3× and 4× scales; inference uses tiling to cap VRAM peaks, with safeguards on the longest edge and total pixel count. Output is a 16-bit TIFF linear copy written next to the original and automatically stacked.
+3. Portrait and face detection rebuilt: face detection uses YuNet, and the 3D mesh is the 458-point model quantized to 68 landmarks plus 3 hairline points. Landmarks can be dragged to calibrate — feature points act as fixed anchors while the rest move elastically, so a single point cannot drag the face out of shape. In multi-person scenes each person gets its own editing target (Face n / Body n) with independently stored parameters; full-body segmentation uses a model-generated mask combined with pose landmarks to give liquify and body shaping geometrically accurate constraints.
+4. The 9 skin-tone swatches are not stacked color layers — they map to four underlying channels: Bright, Whiten, Warmth and Tint. Clicking a swatch writes those four values, so you can keep fine-tuning with the sliders without losing freedom. "Extend to body" uses the body mask to spread the same skin-tone values from the face to the skin.
+5. The 8 face-shape presets (Custom, Classic, Youthful, Sharp, Boyish, Round, Long, Square) are essentially parameter combinations: each writes 7 contour parameters (face width, jawline, masseter, chin, chin shape, upper-face width, forehead height) and 13 feature-ratio parameters, making quick adjustments easy and complementing automatic face liquify.
+6. Expanded GPU neural operators (convolution, activation, normalization and more) so AI denoise inference runs mainly on the GPU backend, lowering CPU usage and end-to-end latency. Device selection is automatic, falling back to CPU when no device is available, with both backends sharing one pipeline.
+7. Rebuilt the system settings panel, organizing scattered options by category.
+8. Rebuilt the interface animations and the launch splash for a smoother experience.
+
+### v0.8.0
+
+- Backlight fully rebuilt: subject, hair and background bloom in separate layers, face light added, group shots supported
+- New Soft Focus: softens highlights only, leaving shadows and midtones untouched
+- New Color Clone: learn a palette from any reference photo, with 9 custom slots
+- Batch runs in an exclusive mode with a progress card, per-photo automation strength
+- New splash screen, two-column export dialog, "show original" button, deleted-file cleanup on folder refresh
 
 ## Screenshots
 
-### New features
+### AI and image quality
 
-#### Fujifilm digital color set
+#### Unified AI panel
 
-<img src="docs/screenshots/0.8.5/01-fujifilm-colors.jpg" alt="Fujifilm digital color set" width="100%">
+<img src="docs/screenshots/0.8.5/01-ai-panel.jpg" alt="Unified AI panel" width="100%">
 
-The color presets ship the full Fujifilm digital film set. Switch in one click and preview each look in the thumbnail strip, with the original and the result side by side.
+AI denoise, AI sharpen and AI upscale share one panel and toggle independently. Upscale offers 2×, 3× and 4×, with tiled inference and pixel safeguards right below; output is a 16-bit TIFF linear copy.
 
-#### Finer face adjustments
+### Portrait and face
 
-<img src="docs/screenshots/0.8.5/02-face-adjust.jpg" alt="Finer face adjustments" width="100%">
+#### Landmark-accurate face calibration
 
-The face panel splits features and contour into more granular sliders — tune one at a time with controlled strength, while the compare view shows the original and the result together.
+<img src="docs/screenshots/0.8.5/02-face-landmark-calibration.jpg" alt="Landmark-accurate face calibration" width="100%">
 
-#### AI processing module
+Detection produces 68 landmarks plus 3 hairline points that can be dragged directly. Feature points stay fixed as anchors while the rest move elastically, so a single point cannot distort the face.
 
-<img src="docs/screenshots/0.8.5/03-ai-processing.jpg" alt="AI processing module" width="100%">
+#### Detailed face liquify
 
-A new AI processing panel gathers denoise, sharpen and skin retouch in one place, each toggleable with an instant preview.
+<img src="docs/screenshots/0.8.5/03-face-liquify-detail.jpg" alt="Detailed face liquify" width="100%">
 
-#### Face shape and skin tone
+Face shape and features are split into individual sliders — face width, jawline, masseter, chin, eyes, nose and lips — with the original and result side by side.
 
-<img src="docs/screenshots/0.8.5/04-face-shape-skin-tone.jpg" alt="Face shape and skin tone" width="100%">
+#### Face shape presets
 
-Multiple face-shape templates and skin-tone swatches: click to apply, then fine-tune with the sliders.
+<img src="docs/screenshots/0.8.5/04-face-shape-presets.jpg" alt="Face shape presets" width="100%">
 
-#### New face detection
+8 presets: Custom, Classic, Youthful, Sharp, Boyish, Round, Long and Square — click to apply.
 
-<img src="docs/screenshots/0.8.5/05-face-detection.jpg" alt="New face detection" width="100%">
+#### Quick slimming with face shape presets
 
-Detects faces automatically and shows the detection status; feature, face-shape and skin-retouch adjustments all build on that result.
+<img src="docs/screenshots/0.8.5/05-face-shape-slim.jpg" alt="Quick slimming with face shape presets" width="100%">
 
-#### New body detection (hands)
+A preset writes 7 contour parameters and 13 feature-ratio parameters at once; the amount slider scales the whole combination, and every value stays editable afterwards.
 
-<img src="docs/screenshots/0.8.5/06-body-hand.jpg" alt="New body detection (hands)" width="100%">
+#### Skin tone
 
-Locates arms and hands automatically so liquify can target local shapes — stable even with hands close to the face.
+<img src="docs/screenshots/0.8.5/06-skin-tone.jpg" alt="Skin tone" width="100%">
 
-#### New body detection (legs)
+9 swatches map to four underlying channels — bright, whiten, warmth and tint — and remain adjustable with sliders. Turn on "extend to body" to spread the same values across the skin.
 
-<img src="docs/screenshots/0.8.5/07-body-leg.jpg" alt="New body detection (legs)" width="100%">
+#### Extended body skin retouch
 
-Recognizes legs in full-body standing shots and controls the leg shape separately; waist, arm and leg parameters stay independent of each other.
+<img src="docs/screenshots/0.8.5/07-body-skin-retouch.jpg" alt="Extended body skin retouch" width="100%">
 
-#### Upgraded backlight
+The body mask extends retouch and skin tone from the face to shoulders, neck and arms, sharing one set of parameters.
 
-<img src="docs/screenshots/0.8.5/08-backlight.jpg" alt="Upgraded backlight" width="100%">
+#### Automatic skin retouch
 
-A rebuilt backlight panel: face light, glow and hair light are independently adjustable, and it works with group shots too.
+<img src="docs/screenshots/0.8.5/08-auto-skin-retouch.jpg" alt="Automatic skin retouch" width="100%">
 
-### Core features
+The quick-edit panel offers one-slider smart enhance, auto skin retouch and auto body shaping to set the overall direction before detailed work.
+
+#### Skin retouch presets
+
+<img src="docs/screenshots/0.8.5/09-skin-presets.jpg" alt="Skin retouch presets" width="100%">
+
+Bundled presets for wedding, children, poster, men's business and ID portraits; switching keeps texture, gloss and other fine controls available.
+
+#### New catchlight controls
+
+<img src="docs/screenshots/0.8.5/10-catchlight-adjust.jpg" alt="New catchlight controls" width="100%">
+
+Catchlights come in natural, cinematic and ring-light forms, alongside feature sharpening, eye-area sharpening, eye brightness and pupil density.
+
+### Body and pose
+
+#### Body detection (seated)
+
+<img src="docs/screenshots/0.8.5/11-body-detection-1.jpg" alt="Body detection (seated)" width="100%">
+
+Pose landmarks cover shoulders, elbows, wrists, hips, knees and ankles; crossed legs in a seated pose are located separately, and hand, waist and leg parameters stay independent.
+
+#### Body detection (arm raised)
+
+<img src="docs/screenshots/0.8.5/12-body-detection-2.jpg" alt="Body detection (arm raised)" width="100%">
+
+Poses with an arm above the head are recognized just as reliably, giving liquify and body shaping geometric constraints.
+
+#### Body detection (walking)
+
+<img src="docs/screenshots/0.8.5/13-body-detection-3.jpg" alt="Body detection (walking)" width="100%">
+
+Even a wide walking stride follows the leg contour, with the segmentation mask and landmarks jointly constraining the deformation.
+
+### Light
+
+#### Rebuilt backlight
+
+<img src="docs/screenshots/0.8.5/14-backlight.jpg" alt="Rebuilt backlight" width="100%">
+
+Backlight separates subject, hair and background bloom; face light, glow strength, hair light, rim light and color temperature are independent, and group shots work too.
+
+#### Quick relight (face light)
+
+<img src="docs/screenshots/0.8.5/15-face-light.jpg" alt="Quick relight (face light)" width="100%">
+
+Portrait Light offers five patterns — none, side backlight, top light, Rembrandt and butterfly — with face light and catchlight handled separately to rebuild facial depth in seconds.
+
+#### Soft Focus
+
+<img src="docs/screenshots/0.8.5/16-soft-focus.jpg" alt="Soft Focus" width="100%">
+
+Soft Focus acts on highlights only, leaving shadows and midtones intact; combined with grain and vignette it gives a soft film texture quickly.
+
+### Color
+
+#### Full Fujifilm digital color presets
+
+<img src="docs/screenshots/0.8.5/17-fujifilm-presets.jpg" alt="Full Fujifilm digital color presets" width="100%">
+
+The presets include the full Fujifilm digital film and film-simulation set, previewable in the list with the original and result side by side.
+
+#### Adjustable preset detail and grain
+
+<img src="docs/screenshots/0.8.5/18-preset-grain.jpg" alt="Adjustable preset detail and grain" width="100%">
+
+Presets are not a black box: grain size, grain roughness, clarity and curves all remain adjustable after applying.
+
+#### Color Clone
+
+<img src="docs/screenshots/0.8.5/19-color-clone.jpg" alt="Color Clone" width="100%">
+
+Learn a palette from any reference photo across 9 nameable slots; clone strength, luminance retention and shadow/midtone/highlight weights are adjustable, with skin protection.
+
+### Core workflow
 
 #### HSL and color grading
 
-<img src="docs/screenshots/HSL和调色.jpg" alt="HSL and color grading" width="100%">
+<img src="docs/screenshots/0.8.5/20-hsl-grading.jpg" alt="HSL and color grading" width="100%">
 
-Adjust hue, saturation and luminance per hue channel, or use the color picker to sample a color directly from the photo and target a single color range. Color grading provides three independent wheels for shadows, midtones and highlights.
+HSL adjusts hue, saturation and luminance per hue channel, with an eyedropper for targeted edits; color grading offers three independent wheels for shadows, midtones and highlights.
 
-### Masks
+#### Quick edit
 
-<img src="docs/screenshots/蒙版处理.jpg" alt="Masks" width="100%">
+<img src="docs/screenshots/0.8.5/21-quick-edit.jpg" alt="Quick edit" width="100%">
 
-Create masks from subject, sky, background, brush, as well as linear, radial, luminance and color masks. Overlay display can switch to a colored annotation, with pins to confirm the affected area and adjustable opacity.
+Quick edit puts smart enhance, auto skin retouch and auto body shaping on top — set the overall look first, then refine in each panel, with the histogram and curve always visible.
 
-### Multithreaded processing
+#### High-precision masks
 
-<img src="docs/screenshots/多线程处理.jpg" alt="Multithreaded processing" width="100%">
+<img src="docs/screenshots/0.8.5/22-high-precision-mask.jpg" alt="High-precision masks" width="100%">
 
-Multi-core scheduling in practice: AMD EPYC 9475F (48 cores / 96 threads). During real-time processing, **51 of the 96 logical processors were above 10% utilization** — rows 1, 2, 6, 7 and 8 stayed largely under heavy load (peaking locally between 76% and 95%), while the GPU participated in the graphics pipeline at the same time. Even high-megapixel RAW files keep plenty of parallelism.
+Masks cover subject, sky, background and brush, plus linear, radial, luminance and color shapes; colored overlays and pins confirm coverage, with adjustable opacity.
+
+#### Catchlight and eye refinement
+
+<img src="docs/screenshots/0.8.5/23-eye-refine.jpg" alt="Catchlight and eye refinement" width="100%">
+
+Eyes are their own group: red-eye removal, eye hue and color, iris brightness, lashes and double eyelid are adjustable, with catchlight strength controlled separately.
 
 ## Key features
+
+### AI processing
+- Unified AI panel for denoise, sharpen and upscale
+- AI denoise runs mainly on the GPU backend, with automatic device detection and CPU fallback
+- AI upscaling ships Real-ESRGAN x4plus and BSRGAN, 2× / 3× / 4×, tiled inference to cap VRAM
+- Upscaled results are written as 16-bit TIFF linear copies next to the original and auto-stacked
 
 ### RAW editing
 - Reads camera RAW files directly, with fast decoding and preview
 - Exposure, contrast, highlight/shadow, white balance and other basic adjustments apply in real time
 - Non-destructive editing workflow, reversible at any time
 
-### Liquify
-- Push, pull, bloat and pinch — the usual liquify brushes
-- **Body detection**: automatically locates hands, waist and legs for fine local reshaping
-- Brush response stays fluid even at high resolution
+### Portrait and liquify
+- **Landmark calibration**: 68 landmarks plus 3 hairline points, draggable; feature points anchor while the rest move elastically
+- **Multi-person editing**: per-person Face n / Body n targets with independently stored parameters
+- **Body detection**: automatically locates hands, waist and legs, stable when seated, with arms raised, or walking
+- **Liquify**: push, pull, bloat and pinch brushes stay responsive at high resolution
 
-### Skin retouch
+### Skin retouch and tone
 - Smart retouching that preserves skin texture and avoids the "plastic" look
-- Three-level blemish handling (small / medium / large), with independent texture, gloss and skin-tone evenness controls
-- Cool light control (RAW only): skin brightness, contrast, whitening, warmth, tint
-- Bundled skin presets (wedding portraits, poster/fashion, beauty campaigns, children's portraits, men's business portraits, ID photos, and more)
+- Three-level blemish handling with independent texture, gloss and evenness controls
+- 9 skin-tone swatches write four underlying channels — bright, whiten, warmth, tint — and stay adjustable
+- "Extend to body" uses the body mask to spread face parameters across the skin
+- Bundled presets for wedding, poster, beauty, children, men's business and ID portraits
+
+### Face shape and features
+- 8 presets: Custom, Classic, Youthful, Sharp, Boyish, Round, Long, Square
+- Each preset writes 7 contour and 13 feature-ratio parameters, scaled by an amount slider
+- Face liquify and feature refinement are adjustable item by item, with original/result comparison
+- Dedicated eye group: red-eye removal, eye color, pupil density, lashes and double eyelid
 
 ### Color grading and presets
-- Multiple built-in color presets, including the new **Fujifilm digital film** look
-- Presets are a starting point — further adjustments are never locked
-- Tone curves tuned for portraits and everyday scenes
-- **HSL**: per-hue-channel control of hue, saturation and luminance, with an eyedropper for targeted adjustments
+- Full Fujifilm digital film and film-simulation looks, still adjustable after applying
+- Grain size, grain roughness, clarity and curves remain editable
+- **Color Clone**: learn a palette from a reference photo, 9 nameable slots, skin protection
+- **HSL**: per-hue-channel hue, saturation and luminance, with an eyedropper
 - **Color grading**: three independent wheels for shadows, midtones and highlights
 
-### Portrait Light
-- A relighting tool built for portraits
-- Five built-in light patterns: no light, side backlight, top light, Rembrandt light, butterfly light
-- Adjustable light strength, rim light strength and range, hair light, backlight halo and ambient warmth
+### Light
+- **Backlight rebuilt**: subject, hair and background bloom in separate layers, face light and glow independently adjustable
+- **Portrait Light**: five patterns — none, side backlight, top light, Rembrandt, butterfly — with strength, rim light, hair light and ambient warmth
+- **Soft Focus**: softens highlights only, leaving shadows and midtones untouched
 
 ### Masks
 - Smart masks: subject, sky, background, plus freehand brush
 - Shape masks: linear, radial, luminance, color
-- Colored overlay display and pin markers to confirm mask coverage, with adjustable opacity
+- Colored overlay display and pins to confirm mask coverage, with adjustable opacity
+
+### Batch
+- Exclusive run mode with a centered progress card; cancel one item or all
+- Per-photo automation strength, so photos never interfere with each other
 
 ## Download and installation
 
-Head to the [Releases](../../releases) page and download the archive for your platform.
+Head to the [Releases](../../releases) page and download the installer for your platform. The 0.8.5 builds will be added to that page shortly.
 
 ### Windows (x64)
 
-1. Download `DARKRAW-0.7.0-win-x64.zip`
+1. Download the `win-x64.zip` for the version you need
 2. Extract it to any folder (a non-system drive is recommended)
 3. Double-click `DARKRAW.exe` to run
 
@@ -162,8 +288,8 @@ Portable — no installation and no extra runtimes required.
 
 > M-series chips only. Intel Macs are not supported yet.
 
-1. Download `DARKRAW-0.7.0-macos-aarch64.zip`
-2. Extract it to get a `.dmg` disk image, then double-click to open it
+1. Download the `macos-aarch64.dmg` for the version you need
+2. Double-click the DMG to open it
 3. Drag the DARKRAW icon into the Applications folder to finish installing
 4. Launch it from Applications. If macOS says the developer cannot be verified on first launch, go to System Settings → Privacy & Security and click "Open Anyway" once
 
@@ -173,8 +299,8 @@ No command line work and no extra runtimes required.
 
 - **Windows**: Windows 10 / 11 (64-bit)
 - **macOS**: Apple Silicon (M1 / M2 / M3 / M4 series)
-- **GPU**: discrete or integrated both work; the graphics pipeline uses whatever compute is available
-- **Memory**: 16GB or more recommended for comfortable handling of high-megapixel RAW files
+- **GPU**: discrete or integrated both work; AI denoise and upscaling prefer the GPU when available
+- **Memory**: 16GB or more recommended for high-megapixel RAW files or 4× upscaling
 
 ## Tech stack
 
@@ -196,20 +322,13 @@ DARKRAW's foundation is built on **LightCraft** — a cleanly implemented, pure 
 | Serde · serde_json | David Tolnay and contributors | Serialization | MIT OR Apache-2.0 |
 | image · png · zune-jpeg · tiff | their respective authors | Image codecs | MIT OR Apache-2.0 |
 | candle | Hugging Face | Tensor operations | MIT OR Apache-2.0 |
-| YuNet (face detection, 5 landmarks) | Shiqi Yu, via OpenCV Zoo | Face detection | MIT |
-| PP-HumanSeg (portrait segmentation) | Baidu PaddleSeg, exported by OpenCV Zoo | Portrait segmentation | Apache-2.0 |
-| RawNIND UtNet2 (Bayer denoising) | darktable-ai, trained on the RawNIND dataset | RAW denoising | GPL-3.0 |
+| YuNet | Shiqi Yu, via OpenCV Zoo | Face detection | MIT |
+| PP-HumanSeg | Baidu PaddleSeg, exported by OpenCV Zoo | Portrait segmentation | Apache-2.0 |
+| RawNIND UtNet2 | darktable-ai, trained on the RawNIND dataset | RAW denoising | GPL-3.0 |
+| Real-ESRGAN x4plus | Xintao Wang et al. | AI upscaling | BSD-3-Clause |
+| BSRGAN | Kai Zhang et al. | AI upscaling | Apache-2.0 |
 
 > Copyright for each component belongs to its original authors and is distributed under its respective license. Full license texts ship with the installer.
-
-## Changelog
-
-### v0.7.0
-- Added the macOS (Apple Silicon) build
-- Added Fujifilm digital film color to the color presets
-- Added Portrait Light for relighting a subject's face
-- Body detection is now available for liquify on hands, waist and legs
-- Optimized multi-core scheduling and the graphics pipeline, saturating most hardware
 
 ## Feedback
 
