@@ -25,11 +25,11 @@
 
 DARKRAW is a desktop RAW processing application developed independently by a photographer. The problem it solves is very specific: **retouching a single portrait RAW usually means bouncing between three or four applications** — one to decode and grade, one to liquify, one to retouch skin, then back to the first one for another grading pass. DARKRAW folds all of these steps into one workflow, so you can open a file and finish the whole job in a single window.
 
-The 0.8 series brings AI into that workflow: a unified AI panel handles denoise, sharpen and upscale; portrait detection has been rebuilt around calibratable landmarks; face-shape, skin-tone and skin-retouch presets all write to underlying parameters you can keep tuning; and the light side — backlight, face light, soft focus — plus Color Clone, which learns a palette from a reference photo, have been rebuilt as well.
+The 0.8 series brings AI into that workflow: a unified AI panel handles denoise, sharpen and upscale; portrait detection has been rebuilt around calibratable landmarks; face-shape, skin-tone and skin-retouch presets all write to underlying parameters you can keep tuning; and on the lighting side, Backlight, Face Light and Soft Focus have also been rebuilt, along with Color Clone, which learns a palette from a reference photo.
 
 Speed is the first priority: multi-core scheduling and the graphics pipeline are tuned for real retouching workloads, and on most hardware they will saturate the available compute, keeping color grading and liquify feedback as close to real time as possible.
 
-> From 0.1 to 0.8.5, everything was developed single-handedly by me.
+> From 0.1 to 0.8.5, the entire project has been developed by me alone.
 
 ## What's new across 0.8 (0.8.0 → 0.8.5)
 
@@ -37,22 +37,22 @@ Speed is the first priority: multi-core scheduling and the graphics pipeline are
 | --- | --- |
 | **Unified AI panel** | Denoise, sharpen and upscale live in one panel, each with its own toggle and instant preview |
 | **AI upscaling** | Real-ESRGAN x4plus and BSRGAN built in, 2× / 3× / 4×; tiled inference caps VRAM peaks, and results are written as 16-bit TIFF linear copies and auto-stacked |
-| **Portrait detection rebuilt** | YuNet face detection, 458 points quantized to 68 landmarks + 3 hairline points; landmarks can be dragged to calibrate, and multi-person shots get per-person Face n / Body n targets |
-| **Skin tone presets** | 9 swatches map to four underlying channels — bright, whiten, warmth and tint — so you can keep tuning with sliders; "extend to body" spreads the same values from face to skin |
+| **Portrait detection rebuilt** | YuNet face detection, a 458-point mesh quantized to 68 landmarks plus 3 hairline points; landmarks can be dragged to calibrate, and multi-person shots get per-person Face n / Body n targets |
+| **Skin tone presets** | 9 swatches map to four underlying channels — Bright, Whiten, Warmth and Tint — so you can keep tuning with sliders; "extend to body" spreads the same values from face to skin |
 | **Face shape presets** | 8 presets write 7 contour parameters and 13 feature-ratio parameters at once, complementing automatic face liquify |
-| **GPU neural operators** | Convolution, activation and normalization run AI denoise mainly on the GPU, with automatic fallback to CPU when no device is available |
+| **GPU neural operators** | Expanded convolution, activation, normalization and other operators so AI denoise runs mainly on the GPU backend, with automatic fallback to CPU when no device is available |
 | **Backlight rebuilt** (0.8.0) | Subject, hair and background bloom handled in separate layers, plus face light and group-shot support |
 | **Soft Focus** (0.8.0) | Softens highlights only — shadows and midtones stay untouched |
 | **Color Clone** (0.8.0) | Learns a palette from any reference photo, 9 nameable slots, palette learned before exposure adjustments |
-| **Batch** (0.8.0) | Exclusive run mode with a progress card; cancel one item or all, with per-photo automation strength |
+| **Batch** (0.8.0) | Exclusive run mode with a progress card; cancel a single item or all of them, with per-photo automation strength |
 
 ## Changelog
 
 ### v0.8.5
 
-1. A new unified AI panel, adding three AI capabilities: denoise, sharpen and upscale.
+1. A new unified AI panel that adds three AI capabilities: denoise, sharpen and upscale.
 2. AI upscaling ships two super-resolution models, Real-ESRGAN x4plus and BSRGAN, making full use of GPU compute. It supports 2×, 3× and 4× scales; inference uses tiling to cap VRAM peaks, with safeguards on the longest edge and total pixel count. Output is a 16-bit TIFF linear copy written next to the original and automatically stacked.
-3. Portrait and face detection rebuilt: face detection uses YuNet, and the 3D mesh is the 458-point model quantized to 68 landmarks plus 3 hairline points. Landmarks can be dragged to calibrate — feature points act as fixed anchors while the rest move elastically, so a single point cannot drag the face out of shape. In multi-person scenes each person gets its own editing target (Face n / Body n) with independently stored parameters; full-body segmentation uses a model-generated mask combined with pose landmarks to give liquify and body shaping geometrically accurate constraints.
+3. Portrait and face detection rebuilt: face detection uses YuNet, and the 3D mesh is the 458-point model quantized to 68 landmarks plus 3 hairline points. Landmarks can be dragged to calibrate — feature points act as fixed anchors while the rest move elastically, so a single point cannot drag the face out of shape. In multi-person scenes each person gets its own editing target (Face n / Body n) with independently stored parameters; full-body segmentation uses a model-generated mask combined with pose landmarks, providing accurate geometric constraints for liquify and body shaping.
 4. The 9 skin-tone swatches are not stacked color layers — they map to four underlying channels: Bright, Whiten, Warmth and Tint. Clicking a swatch writes those four values, so you can keep fine-tuning with the sliders without losing freedom. "Extend to body" uses the body mask to spread the same skin-tone values from the face to the skin.
 5. The 8 face-shape presets (Custom, Classic, Youthful, Sharp, Boyish, Round, Long, Square) are essentially parameter combinations: each writes 7 contour parameters (face width, jawline, masseter, chin, chin shape, upper-face width, forehead height) and 13 feature-ratio parameters, making quick adjustments easy and complementing automatic face liquify.
 6. Expanded GPU neural operators (convolution, activation, normalization and more) so AI denoise inference runs mainly on the GPU backend, lowering CPU usage and end-to-end latency. Device selection is automatic, falling back to CPU when no device is available, with both backends sharing one pipeline.
@@ -63,9 +63,9 @@ Speed is the first priority: multi-core scheduling and the graphics pipeline are
 
 - Backlight fully rebuilt: subject, hair and background bloom in separate layers, face light added, group shots supported
 - New Soft Focus: softens highlights only, leaving shadows and midtones untouched
-- New Color Clone: learn a palette from any reference photo, with 9 custom slots
+- New Color Clone: learns a palette from any reference photo, with 9 custom slots
 - Batch runs in an exclusive mode with a progress card, per-photo automation strength
-- New splash screen, two-column export dialog, "show original" button, deleted-file cleanup on folder refresh
+- New splash screen, two-column export dialog, "show original" button, cleanup of deleted files when refreshing a folder
 
 ## Screenshots
 
@@ -75,7 +75,7 @@ Speed is the first priority: multi-core scheduling and the graphics pipeline are
 
 <img src="docs/screenshots/0.8.5/01-ai-panel.jpg" alt="Unified AI panel" width="100%">
 
-AI denoise, AI sharpen and AI upscale share one panel and toggle independently. Upscale offers 2×, 3× and 4×, with tiled inference and pixel safeguards right below; output is a 16-bit TIFF linear copy.
+AI denoise, AI sharpen and AI upscale share one panel and toggle independently. Upscale offers 2×, 3× and 4×, with tiled inference and pixel safeguards in the same panel; output is a 16-bit TIFF linear copy.
 
 ### Portrait and face
 
@@ -83,7 +83,7 @@ AI denoise, AI sharpen and AI upscale share one panel and toggle independently. 
 
 <img src="docs/screenshots/0.8.5/02-face-landmark-calibration.jpg" alt="Landmark-accurate face calibration" width="100%">
 
-Detection produces 68 landmarks plus 3 hairline points that can be dragged directly. Feature points stay fixed as anchors while the rest move elastically, so a single point cannot distort the face.
+Detection produces 68 landmarks plus 3 hairline points; the landmarks can be dragged directly to calibrate. Feature points stay fixed as anchors while the rest move elastically, so a single point cannot distort the face.
 
 #### Detailed face liquify
 
@@ -107,7 +107,7 @@ A preset writes 7 contour parameters and 13 feature-ratio parameters at once; th
 
 <img src="docs/screenshots/0.8.5/06-skin-tone.jpg" alt="Skin tone" width="100%">
 
-9 swatches map to four underlying channels — bright, whiten, warmth and tint — and remain adjustable with sliders. Turn on "extend to body" to spread the same values across the skin.
+9 swatches map to four underlying channels — Bright, Whiten, Warmth and Tint — and remain adjustable with sliders. Turn on "extend to body" to spread the same values across the skin.
 
 #### Extended body skin retouch
 
@@ -119,13 +119,13 @@ The body mask extends retouch and skin tone from the face to shoulders, neck and
 
 <img src="docs/screenshots/0.8.5/08-auto-skin-retouch.jpg" alt="Automatic skin retouch" width="100%">
 
-The quick-edit panel offers one-slider smart enhance, auto skin retouch and auto body shaping to set the overall direction before detailed work.
+The quick-edit panel offers single-slider smart enhance, auto skin retouch and auto body shaping to set the overall direction before detailed work.
 
 #### Skin retouch presets
 
 <img src="docs/screenshots/0.8.5/09-skin-presets.jpg" alt="Skin retouch presets" width="100%">
 
-Bundled presets for wedding, children, poster, men's business and ID portraits; switching keeps texture, gloss and other fine controls available.
+Bundled presets for wedding, children, poster, men's business and ID portraits; switching presets keeps texture, gloss and other fine controls available.
 
 #### New catchlight controls
 
@@ -139,13 +139,13 @@ Catchlights come in natural, cinematic and ring-light forms, alongside feature s
 
 <img src="docs/screenshots/0.8.5/11-body-detection-1.jpg" alt="Body detection (seated)" width="100%">
 
-Pose landmarks cover shoulders, elbows, wrists, hips, knees and ankles; crossed legs in a seated pose are located separately, and hand, waist and leg parameters stay independent.
+Pose landmarks cover shoulders, elbows, wrists, hips, knees and ankles; even crossed legs in a seated pose are located separately, and hand, waist and leg parameters stay independent.
 
 #### Body detection (arm raised)
 
 <img src="docs/screenshots/0.8.5/12-body-detection-2.jpg" alt="Body detection (arm raised)" width="100%">
 
-Poses with an arm above the head are recognized just as reliably, giving liquify and body shaping geometric constraints.
+Poses with an arm above the head are recognized just as reliably, providing geometric constraints for liquify and body shaping.
 
 #### Body detection (walking)
 
@@ -159,11 +159,11 @@ Even a wide walking stride follows the leg contour, with the segmentation mask a
 
 <img src="docs/screenshots/0.8.5/14-backlight.jpg" alt="Rebuilt backlight" width="100%">
 
-Backlight separates subject, hair and background bloom; face light, glow strength, hair light, rim light and color temperature are independent, and group shots work too.
+Backlight separates subject, hair and background bloom; face light, glow strength, hair light, rim light and color temperature are independently adjustable, and group shots work too.
 
-#### Quick relight (face light)
+#### Quick secondary fill light (face light)
 
-<img src="docs/screenshots/0.8.5/15-face-light.jpg" alt="Quick relight (face light)" width="100%">
+<img src="docs/screenshots/0.8.5/15-face-light.jpg" alt="Quick secondary fill light (face light)" width="100%">
 
 Portrait Light offers five patterns — none, side backlight, top light, Rembrandt and butterfly — with face light and catchlight handled separately to rebuild facial depth in seconds.
 
@@ -171,7 +171,7 @@ Portrait Light offers five patterns — none, side backlight, top light, Rembran
 
 <img src="docs/screenshots/0.8.5/16-soft-focus.jpg" alt="Soft Focus" width="100%">
 
-Soft Focus acts on highlights only, leaving shadows and midtones intact; combined with grain and vignette it gives a soft film texture quickly.
+Soft Focus acts on highlights only, leaving shadows and midtones intact; combined with grain and vignette it produces a soft film look quickly.
 
 ### Color
 
@@ -179,7 +179,7 @@ Soft Focus acts on highlights only, leaving shadows and midtones intact; combine
 
 <img src="docs/screenshots/0.8.5/17-fujifilm-presets.jpg" alt="Full Fujifilm digital color presets" width="100%">
 
-The presets include the full Fujifilm digital film and film-simulation set, previewable in the list with the original and result side by side.
+The presets include the full Fujifilm digital film and film-simulation set, previewable in the list, with the original and result side by side.
 
 #### Adjustable preset detail and grain
 
@@ -191,7 +191,7 @@ Presets are not a black box: grain size, grain roughness, clarity and curves all
 
 <img src="docs/screenshots/0.8.5/19-color-clone.jpg" alt="Color Clone" width="100%">
 
-Learn a palette from any reference photo across 9 nameable slots; clone strength, luminance retention and shadow/midtone/highlight weights are adjustable, with skin protection.
+Learn a palette from any reference photo into 9 nameable slots; clone strength, luminance retention and shadow/midtone/highlight weights are adjustable, with skin protection.
 
 ### Core workflow
 
@@ -205,7 +205,7 @@ HSL adjusts hue, saturation and luminance per hue channel, with an eyedropper fo
 
 <img src="docs/screenshots/0.8.5/21-quick-edit.jpg" alt="Quick edit" width="100%">
 
-Quick edit puts smart enhance, auto skin retouch and auto body shaping on top — set the overall look first, then refine in each panel, with the histogram and curve always visible.
+Quick edit puts smart enhance, auto skin retouch and auto body shaping at the top of the panel — set the overall look first, then refine in each panel, with the histogram and curve always visible.
 
 #### High-precision masks
 
@@ -224,7 +224,7 @@ Eyes are their own group: red-eye removal, eye hue and color, iris brightness, l
 ### AI processing
 - Unified AI panel for denoise, sharpen and upscale
 - AI denoise runs mainly on the GPU backend, with automatic device detection and CPU fallback
-- AI upscaling ships Real-ESRGAN x4plus and BSRGAN, 2× / 3× / 4×, tiled inference to cap VRAM
+- AI upscaling ships Real-ESRGAN x4plus and BSRGAN, 2× / 3× / 4×, with tiled inference to cap VRAM
 - Upscaled results are written as 16-bit TIFF linear copies next to the original and auto-stacked
 
 ### RAW editing
@@ -235,15 +235,15 @@ Eyes are their own group: red-eye removal, eye hue and color, iris brightness, l
 ### Portrait and liquify
 - **Landmark calibration**: 68 landmarks plus 3 hairline points, draggable; feature points anchor while the rest move elastically
 - **Multi-person editing**: per-person Face n / Body n targets with independently stored parameters
-- **Body detection**: automatically locates hands, waist and legs, stable when seated, with arms raised, or walking
+- **Body detection**: automatically locates hands, waist and legs, and holds up when seated, with arms raised, or walking
 - **Liquify**: push, pull, bloat and pinch brushes stay responsive at high resolution
 
 ### Skin retouch and tone
 - Smart retouching that preserves skin texture and avoids the "plastic" look
 - Three-level blemish handling with independent texture, gloss and evenness controls
-- 9 skin-tone swatches write four underlying channels — bright, whiten, warmth, tint — and stay adjustable
+- 9 skin-tone swatches write to four underlying channels — bright, whiten, warmth, tint — and stay adjustable
 - "Extend to body" uses the body mask to spread face parameters across the skin
-- Bundled presets for wedding, poster, beauty, children, men's business and ID portraits
+- Bundled presets for wedding, poster, children, men's business and ID portraits
 
 ### Face shape and features
 - 8 presets: Custom, Classic, Youthful, Sharp, Boyish, Round, Long, Square
@@ -255,7 +255,7 @@ Eyes are their own group: red-eye removal, eye hue and color, iris brightness, l
 - Full Fujifilm digital film and film-simulation looks, still adjustable after applying
 - Grain size, grain roughness, clarity and curves remain editable
 - **Color Clone**: learn a palette from a reference photo, 9 nameable slots, skin protection
-- **HSL**: per-hue-channel hue, saturation and luminance, with an eyedropper
+- **HSL**: hue, saturation and luminance for each hue channel, with an eyedropper
 - **Color grading**: three independent wheels for shadows, midtones and highlights
 
 ### Light
@@ -269,16 +269,16 @@ Eyes are their own group: red-eye removal, eye hue and color, iris brightness, l
 - Colored overlay display and pins to confirm mask coverage, with adjustable opacity
 
 ### Batch
-- Exclusive run mode with a centered progress card; cancel one item or all
+- Exclusive run mode with a centered progress card; cancel a single item or all of them
 - Per-photo automation strength, so photos never interfere with each other
 
 ## Download and installation
 
-Head to the [Releases](../../releases) page and download the installer for your platform. The 0.8.5 builds will be added to that page shortly.
+Head to the [Releases](../../releases) page and download the build for your platform. The 0.8.5 builds will be added to that page shortly.
 
 ### Windows (x64)
 
-1. Download the `win-x64.zip` for the version you need
+1. Download the `DARKRAW-<version>-win-x64.zip` for the version you need
 2. Extract it to any folder (a non-system drive is recommended)
 3. Double-click `DARKRAW.exe` to run
 
@@ -288,10 +288,10 @@ Portable — no installation and no extra runtimes required.
 
 > M-series chips only. Intel Macs are not supported yet.
 
-1. Download the `macos-aarch64.dmg` for the version you need
+1. Download the `DARKRAW-<version>-macos-aarch64.dmg` for the version you need
 2. Double-click the DMG to open it
 3. Drag the DARKRAW icon into the Applications folder to finish installing
-4. Launch it from Applications. If macOS says the developer cannot be verified on first launch, go to System Settings → Privacy & Security and click "Open Anyway" once
+4. Launch it from Applications. If macOS warns that the developer cannot be verified on first launch, go to System Settings → Privacy & Security and click "Open Anyway" once
 
 No command line work and no extra runtimes required.
 
@@ -299,7 +299,7 @@ No command line work and no extra runtimes required.
 
 - **Windows**: Windows 10 / 11 (64-bit)
 - **macOS**: Apple Silicon (M1 / M2 / M3 / M4 series)
-- **GPU**: discrete or integrated both work; AI denoise and upscaling prefer the GPU when available
+- **GPU**: discrete or integrated GPUs both work; AI denoise and upscaling prefer the GPU when available
 - **Memory**: 16GB or more recommended for high-megapixel RAW files or 4× upscaling
 
 ## Tech stack
@@ -311,7 +311,7 @@ No command line work and no extra runtimes required.
 
 ## Built on LightCraft — thanks to open source
 
-DARKRAW's foundation is built on **LightCraft** — a cleanly implemented, pure Rust photo library and RAW development engine (MIT OR Apache-2.0). Respect to its upstream author, and thanks to every open-source project and model this application uses and to the people behind them.
+DARKRAW's foundation is built on **LightCraft** — a cleanly implemented, pure Rust photo library and RAW development engine (MIT OR Apache-2.0). Credit goes to its upstream author, and thanks to every open-source project and model this application uses and to the people behind them.
 
 | Project / Model | Author / Source | Purpose | License |
 | --- | --- | --- | --- |
@@ -328,7 +328,7 @@ DARKRAW's foundation is built on **LightCraft** — a cleanly implemented, pure 
 | Real-ESRGAN x4plus | Xintao Wang et al. | AI upscaling | BSD-3-Clause |
 | BSRGAN | Kai Zhang et al. | AI upscaling | Apache-2.0 |
 
-> Copyright for each component belongs to its original authors and is distributed under its respective license. Full license texts ship with the installer.
+> Copyright for each component belongs to its original authors and is distributed under its respective license. Full license texts ship with the release package.
 
 ## Feedback
 
