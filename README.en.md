@@ -44,7 +44,6 @@ Speed is the first priority: multi-core scheduling and the graphics pipeline are
 | **Backlight rebuilt** (0.8.0) | Subject, hair and background bloom handled in separate layers, plus face light and group-shot support |
 | **Soft Focus** (0.8.0) | Softens highlights only — shadows and midtones stay untouched |
 | **Color Clone** (0.8.0) | Learns a palette from any reference photo, 9 nameable slots, palette learned before exposure adjustments |
-| **Batch** (0.8.0) | Exclusive run mode with a progress card; cancel a single item or all of them, with per-photo automation strength |
 
 ## Changelog
 
@@ -161,11 +160,11 @@ Even a wide walking stride follows the leg contour, with the segmentation mask a
 
 Backlight treats subject, hair and background bloom separately: with Side Backlight selected in the Lighting Assistant, rim-light strength and range, hair light, backlight glow, ambient warmth and face-light blend can each be tuned.
 
-#### Quick secondary fill light (face light)
+#### Face light
 
-<img src="docs/screenshots/0.8.5/15-face-light.jpg" alt="Quick secondary fill light (face light)" width="100%">
+<img src="docs/screenshots/0.8.5/15-face-light.jpg" alt="Face light" width="100%">
 
-Portrait Light offers five patterns — none, side backlight, top light, Rembrandt and butterfly — with face light and catchlight handled separately to rebuild facial depth in seconds.
+The Lighting Assistant offers five lighting types — none, side backlight, face light, Rembrandt and butterfly. With face light selected, light strength, shadow fill, light brightness, color temperature and range are each adjustable, rebuilding facial depth in seconds.
 
 #### Soft Focus
 
@@ -212,12 +211,6 @@ Quick edit puts smart enhance, auto skin retouch and auto body shaping at the to
 <img src="docs/screenshots/0.8.5/22-high-precision-mask.jpg" alt="High-precision masks" width="100%">
 
 Masks cover subject, sky, background and brush, plus linear, radial, luminance and color shapes; colored overlays and pins confirm coverage, with adjustable opacity.
-
-#### Catchlight and eye refinement
-
-<img src="docs/screenshots/0.8.5/23-eye-refine.jpg" alt="Catchlight and eye refinement" width="100%">
-
-Eyes are their own group: red-eye removal, eye hue and color, iris brightness, lashes and double eyelid are adjustable, with catchlight strength controlled separately.
 
 ## Key features
 
