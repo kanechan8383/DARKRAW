@@ -290,10 +290,12 @@ No command line work and no extra runtimes required.
 
 ## System requirements
 
-- **Windows**: Windows 10 / 11 (64-bit)
+- **Windows**: Windows 11 (64-bit); Windows 10 and earlier are not supported
 - **macOS**: Apple Silicon (M1 / M2 / M3 / M4 / M5 series)
-- **GPU**: discrete or integrated GPUs both work; AI denoise and upscaling prefer the GPU when available
-- **Memory**: 16GB or more recommended for high-megapixel RAW files or 4× upscaling
+- **CPU**: Intel Core i5 10th gen (e.g. i5-10400) or AMD Ryzen 5 2600 and above
+- **GPU**: 4GB of VRAM or more; for AI compute (AI denoise, AI sharpen and AI upscaling) a GTX 1060 6GB / RX 580 8GB or better is recommended
+- **Graphics API**: DirectX 12 and Vulkan only, with Vulkan preferred
+- **Memory**: 16GB or more recommended; 32GB for high-megapixel RAW files or 4× upscaling
 
 > **A note on M1**: the AI modules (AI denoise, AI sharpen and AI upscaling) rely on GPU neural inference and run slowly on M1, so they are not recommended there. Regular RAW editing, liquify and skin retouch are unaffected. For AI features, an M2 or newer is recommended.
 
