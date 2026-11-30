@@ -267,7 +267,7 @@ Masks cover subject, sky, background and brush, plus linear, radial, luminance a
 
 ## Download and installation
 
-Head to the [Releases](../../releases) page and download the build for your platform. The 0.8.5 builds will be added to that page shortly.
+Head to the [Releases](../../releases) page and download the build for your platform.
 
 ### Windows (x64)
 
