@@ -159,7 +159,7 @@ Even a wide walking stride follows the leg contour, with the segmentation mask a
 
 <img src="docs/screenshots/0.8.5/14-backlight.jpg" alt="Rebuilt backlight" width="100%">
 
-Backlight separates subject, hair and background bloom; face light, glow strength, hair light, rim light and color temperature are independently adjustable, and group shots work too.
+Backlight treats subject, hair and background bloom separately: with Side Backlight selected in the Lighting Assistant, rim-light strength and range, hair light, backlight glow, ambient warmth and face-light blend can each be tuned.
 
 #### Quick secondary fill light (face light)
 
