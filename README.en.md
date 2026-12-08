@@ -11,7 +11,7 @@
 
 *Fast RAW editing · AI denoise / sharpen / upscale · Liquify · Skin retouch · Color grading — built in pure Rust*
 
-![Version](https://img.shields.io/badge/version-0.8.5-4b8bf5)
+![Version](https://img.shields.io/badge/version-0.8.6-4b8bf5)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64%20%7C%20macOS%20(Apple%20Silicon)-lightgrey)
 ![Rust](https://img.shields.io/badge/built%20with-Rust-orange)
 
@@ -29,7 +29,49 @@ The 0.8 series brings AI into that workflow: a unified AI panel handles denoise,
 
 Speed is the first priority: multi-core scheduling and the graphics pipeline are tuned for real retouching workloads, and on most hardware they will saturate the available compute, keeping color grading and liquify feedback as close to real time as possible.
 
-> From 0.1 to 0.8.5, the entire project has been developed by me alone.
+> From 0.1 to 0.8.6, the entire project has been developed by me alone.
+
+## What's new in 0.8.6
+
+0.8.6 rounds out portrait makeup and eye detail: theme makeup, lip color and pupil color pickers; four studio catchlight presets and a rebuilt natural catchlight; mask feathering; and a manual liquify brush.
+
+### 1. Theme makeup: 12 categories, 10+ looks
+
+A new Makeup tab groups **Theme Makeup, Brows, Eyeshadow, Eyeliner, Lashes, Circle Lenses, Aegyo Sal, Blush, Lipstick, Contour, Pupil Color and Lip Color**. Theme makeup ships looks such as Bare, Textured, Sweet, Japanese, Retro, Western, Brocade, Heiress, Sunlit, Korean, Cool, First Love, Light Thai, Sharp and Chinese; one click applies a look, and the new Makeup Amount slider in Quick Edit controls overall intensity while every category stays adjustable.
+
+<img src="docs/screenshots/0.8.6/01-theme-makeup.jpg" alt="Theme makeup" width="100%">
+
+### 2. Lip color and pupil color
+
+Lip Color offers 8 shades — Classic Red, Milk Tea, Bean Paste, Rose, Coral Orange, Maple, Rotten Tomato and Cherry. Pupil Color offers 8 tones — Misty Blue, Mocha, Tipsy Green, Amber, Rose Pink, Smoky Violet, Teal and Wine. Only hue and density change; lip texture and eye highlights are preserved.
+
+<img src="docs/screenshots/0.8.6/02-lip-color.jpg" alt="Lip color" width="100%">
+
+<img src="docs/screenshots/0.8.6/03-pupil-color.jpg" alt="Pupil color" width="100%">
+
+### 3. Studio catchlight: four presets
+
+The catchlight tool adds a studio mode with four presets that switch the shape and position of the light in one click; amount, size, vertical/horizontal position and rotation remain adjustable.
+
+<img src="docs/screenshots/0.8.6/04-studio-catchlight-presets.jpg" alt="Four studio catchlight presets" width="100%">
+
+### 4. Rebuilt natural catchlight
+
+The natural catchlight has been reworked so brightness, size and softness sit closer to a real eye highlight, with less of a pasted-on look even in close-up.
+
+<img src="docs/screenshots/0.8.6/05-natural-catchlight.jpg" alt="Improved natural catchlight" width="100%">
+
+### 5. Mask feathering
+
+Masks gain Feather and Feather Edge controls, adjusting the transition band so mask borders fade smoothly instead of cutting hard.
+
+<img src="docs/screenshots/0.8.6/06-mask-feather.jpg" alt="Mask feathering" width="100%">
+
+### 6. Manual liquify
+
+The Repair panel adds a Liquify tab with Push, Pinch, Bloat, Twirl and Restore brushes, adjustable size, feather and strength, multi-step undo and reset — designed to follow the automatic face liquify from the portrait panel.
+
+<img src="docs/screenshots/0.8.6/07-manual-liquify.jpg" alt="Manual liquify" width="100%">
 
 ## What's new across 0.8 (0.8.0 → 0.8.5)
 
@@ -46,6 +88,16 @@ Speed is the first priority: multi-core scheduling and the graphics pipeline are
 | **Color Clone** (0.8.0) | Learns a palette from any reference photo, 9 nameable slots, palette learned before exposure adjustments |
 
 ## Changelog
+
+### v0.8.6
+
+1. New theme makeup: the Makeup panel is split into 12 categories — Theme Makeup, Brows, Eyeshadow, Eyeliner, Lashes, Circle Lenses, Aegyo Sal, Blush, Lipstick, Contour, Pupil Color and Lip Color — with 10+ built-in looks and a new Makeup Amount slider in Quick Edit.
+2. New lip color: 8 shades — Classic Red, Milk Tea, Bean Paste, Rose, Coral Orange, Maple, Rotten Tomato and Cherry — applied in one click while preserving lip texture.
+3. New pupil color: 8 tones — Misty Blue, Mocha, Tipsy Green, Amber, Rose Pink, Smoky Violet, Teal and Wine — combinable with theme makeup.
+4. Studio catchlight adds four presets; amount, size, position and rotation remain adjustable.
+5. Natural catchlight rebuilt for a more believable eye highlight.
+6. Masks gain Feather and Feather Edge controls for smoother transitions.
+7. New manual liquify: Push, Pinch, Bloat, Twirl and Restore brushes with size, feather and strength, plus undo and reset.
 
 ### v0.8.5
 
@@ -244,6 +296,14 @@ Masks cover subject, sky, background and brush, plus linear, radial, luminance a
 - Face liquify and feature refinement are adjustable item by item, with original/result comparison
 - Dedicated eye group: red-eye removal, eye color, pupil density, lashes and double eyelid
 
+### Makeup and eyes
+- 12 makeup categories: theme makeup, brows, eyeshadow, eyeliner, lashes, circle lenses, aegyo sal, blush, lipstick, contour, pupil color, lip color
+- 10+ theme makeup looks, with a Makeup Amount slider in Quick Edit
+- 8 lip shades and 8 pupil tones that preserve texture and eye highlights
+- **Studio catchlight**: four presets with amount, size, position and rotation
+- **Natural catchlight**: a more believable highlight, even in close-up
+- **Liquify**: automatic face liquify plus manual brushes (push / pinch / bloat / twirl / restore)
+
 ### Color grading and presets
 - Full Fujifilm digital film and film-simulation looks, still adjustable after applying
 - Grain size, grain roughness, clarity and curves remain editable
@@ -267,26 +327,36 @@ Masks cover subject, sky, background and brush, plus linear, radial, luminance a
 
 ## Download and installation
 
-Head to the [Releases](../../releases) page and download the build for your platform.
+<table>
+<tr>
+<td>
+
+**Baidu Netdisk (recommended)**: [DARKRAW 0.8.6 download](https://pan.baidu.com/s/1xMPHRomFQYuohKH1HwP_pw?pwd=jiet), code: `jiet`
+
+- `DARKRAW-0.8.6-macOS-arm64.zip` (macOS Apple Silicon)
+- `DARKRAW-0.8.6-win-x64.zip` (Windows x64)
+
+**GitHub Releases**: [v0.8.6 assets](../../releases/tag/v0.8.6) (GitHub access required)
+
+</td>
+</tr>
+</table>
 
 ### Windows (x64)
 
-1. Download the `DARKRAW-<version>-win-x64.zip` for the version you need
+1. Download `DARKRAW-0.8.6-win-x64.zip`
 2. Extract it to any folder (a non-system drive is recommended)
 3. Double-click `DARKRAW.exe` to run
 
-Portable — no installation and no extra runtimes required.
+Portable — no installation and no extra runtimes required. If SmartScreen blocks the first launch, choose "More info → Run anyway".
 
 ### macOS (Apple Silicon / M series)
 
 > M-series chips only. Intel Macs are not supported yet.
 
-1. Download the `DARKRAW-<version>-macos-aarch64.dmg` for the version you need
-2. Double-click the DMG to open it
-3. Drag the DARKRAW icon into the Applications folder to finish installing
-4. Launch it from Applications. If macOS warns that the developer cannot be verified on first launch, go to System Settings → Privacy & Security and click "Open Anyway" once
-
-No command line work and no extra runtimes required.
+1. Download and extract `DARKRAW-0.8.6-macOS-arm64.zip`
+2. Drag DARKRAW into the Applications folder
+3. If macOS warns that the developer cannot be verified on first launch, go to System Settings → Privacy & Security and click "Open Anyway" once
 
 ## System requirements
 
