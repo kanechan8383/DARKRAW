@@ -11,7 +11,7 @@
 
 *Fast RAW editing · AI denoise / sharpen / upscale · Liquify · Skin retouch · Color grading — built in pure Rust*
 
-![Version](https://img.shields.io/badge/version-0.8.6-4b8bf5)
+![Version](https://img.shields.io/badge/version-0.8.8-4b8bf5)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64%20%7C%20macOS%20(Apple%20Silicon)-lightgrey)
 ![Rust](https://img.shields.io/badge/built%20with-Rust-orange)
 
@@ -29,54 +29,41 @@ The 0.8 series brings AI into that workflow: a unified AI panel handles denoise,
 
 Speed is the first priority: multi-core scheduling and the graphics pipeline are tuned for real retouching workloads, and on most hardware they will saturate the available compute, keeping color grading and liquify feedback as close to real time as possible.
 
-> From 0.1 to 0.8.6, the entire project has been developed by me alone.
+> From 0.1 to 0.8.8, the entire project has been developed by me alone.
 
-## What's new in 0.8.6
+## What's new in 0.8.8
 
-0.8.6 rounds out portrait makeup and eye detail: theme makeup, lip color and pupil color pickers; four studio catchlight presets and a rebuilt natural catchlight; mask feathering; and a manual liquify brush.
+0.8.8 "Dark Gold" rebuilds the visual language, moves AI sharpen and AI super resolution to the Nomos8kSC and MoSR model pair, and adds limb and waist keypoints with manual correction to portrait detection. This release focuses on stability and detail fixes.
 
-### 1. Theme makeup: 12 categories, 10+ looks
+### 1. Rebuilt interface: "Dark Gold"
 
-A new Makeup tab groups **Theme Makeup, Brows, Eyeshadow, Eyeliner, Lashes, Circle Lenses, Aegyo Sal, Blush, Lipstick, Contour, Pupil Color and Lip Color**. Theme makeup ships looks such as Bare, Textured, Sweet, Japanese, Retro, Western, Brocade, Heiress, Sunlit, Korean, Cool, First Love, Light Thai, Sharp and Chinese; one click applies a look, and the new Makeup Amount slider in Quick Edit controls overall intensity while every category stays adjustable.
+Every icon and control has been redrawn: a deep black base with restrained gold highlights, less decoration and stronger hierarchy; tool panels, comparison view and filmstrip are re-arranged so attention stays on the image. The new color system pairs a dark base with restrained gold accents; the comparison workflow uses side-by-side original and result views; the color panel groups the shadows / midtones / highlights wheels and sliders in one place; a bottom filmstrip makes culling faster.
 
-<img src="docs/screenshots/0.8.6/01-theme-makeup.jpg" alt="Theme makeup" width="100%">
+<img src="docs/screenshots/0.8.8/01-dark-gold-ui.jpg" alt="Dark Gold interface and color panel" width="100%">
 
-### 2. Lip color and pupil color
+### 2. Limb and waist detection and correction
 
-Lip Color offers 8 shades — Classic Red, Milk Tea, Bean Paste, Rose, Coral Orange, Maple, Rotten Tomato and Cherry. Pupil Color offers 8 tones — Misty Blue, Mocha, Tipsy Green, Amber, Rose Pink, Smoky Violet, Teal and Wine. Only hue and density change; lip texture and eye highlights are preserved.
+Portrait detection now covers the whole body: limbs and waist gain keypoint detection and manual correction, so local adjustments stay reliable in seated, crossed-leg and arm-occluded poses. Yellow control boxes and anchors show the detected regions; if automatic detection is off the mark, drag the anchors or use the correction brush; face, skin and body each form their own group with independent parameters.
 
-<img src="docs/screenshots/0.8.6/02-lip-color.jpg" alt="Lip color" width="100%">
+<img src="docs/screenshots/0.8.8/02-body-mask.jpg" alt="Portrait detection with limb and waist anchor correction" width="100%">
 
-<img src="docs/screenshots/0.8.6/03-pupil-color.jpg" alt="Pupil color" width="100%">
+### 3. AI sharpen updated: Nomos8kSC and MoSR
 
-### 3. Studio catchlight: four presets
+Sharpen moves to the Nomos8kSC and MoSR model pair. Compared with classic sharpening, the new models separate subject detail from skin so clarity rises while noise and halos stay suppressed: detail enhancement and edge sharpening are separate, with independent Detail and Strength sliders; smart subject detection prioritizes features and contours so skin is not over-sharpened; after upscaling, sharpen strength is matched automatically.
 
-The catchlight tool adds a studio mode with four presets that switch the shape and position of the light in one click; amount, size, vertical/horizontal position and rotation remain adjustable.
+<img src="docs/screenshots/0.8.8/03-ai-sharpen.jpg" alt="AI sharpen detail and strength panel" width="100%">
 
-<img src="docs/screenshots/0.8.6/04-studio-catchlight-presets.jpg" alt="Four studio catchlight presets" width="100%">
+### 4. AI super resolution upgraded: Nomos8kSC and MoSR
 
-### 4. Rebuilt natural catchlight
+AI super resolution switches to a new model pair: Nomos8kSC rebuilds high-frequency detail and edges while MoSR focuses on texture transitions and coherence. Choose between Nomos8kSC ×4 and Nomos2 HQ Mod4 ×4 (high precision) as needed, with 2x / 3x / 4x scales; GPU-accelerated inference makes 4x preview and generation noticeably faster, and complex textures such as hair, fabric and leaf veins no longer smear.
 
-The natural catchlight has been reworked so brightness, size and softness sit closer to a real eye highlight, with less of a pasted-on look even in close-up.
+<img src="docs/screenshots/0.8.8/04-ai-superres.jpg" alt="AI super resolution Nomos8kSC / MoSR model selection" width="100%">
 
-<img src="docs/screenshots/0.8.6/05-natural-catchlight.jpg" alt="Improved natural catchlight" width="100%">
-
-### 5. Mask feathering
-
-Masks gain Feather and Feather Edge controls, adjusting the transition band so mask borders fade smoothly instead of cutting hard.
-
-<img src="docs/screenshots/0.8.6/06-mask-feather.jpg" alt="Mask feathering" width="100%">
-
-### 6. Manual liquify
-
-The Repair panel adds a Liquify tab with Push, Pinch, Bloat, Twirl and Restore brushes, adjustable size, feather and strength, multi-step undo and reset — designed to follow the automatic face liquify from the portrait panel.
-
-<img src="docs/screenshots/0.8.6/07-manual-liquify.jpg" alt="Manual liquify" width="100%">
-
-## What's new across 0.8 (0.8.0 → 0.8.5)
+## What's new across 0.8 (0.8.0 → 0.8.6)
 
 | Update | Description |
 | --- | --- |
+| **Makeup and eye detail** (0.8.6) | 12 makeup categories with 10+ theme looks, 8 lip shades and 8 pupil tones, four studio catchlight presets, rebuilt natural catchlight, mask feathering and manual liquify brushes |
 | **Unified AI panel** | Denoise, sharpen and upscale live in one panel, each with its own toggle and instant preview |
 | **AI upscaling** | Real-ESRGAN x4plus and BSRGAN built in, 2× / 3× / 4×; tiled inference caps VRAM peaks, and results are written as 16-bit TIFF linear copies and auto-stacked |
 | **Portrait detection rebuilt** | YuNet face detection, a 458-point mesh quantized to 68 landmarks plus 3 hairline points; landmarks can be dragged to calibrate, and multi-person shots get per-person Face n / Body n targets |
@@ -88,6 +75,26 @@ The Repair panel adds a Liquify tab with Push, Pinch, Bloat, Twirl and Restore b
 | **Color Clone** (0.8.0) | Learns a palette from any reference photo, 9 nameable slots, palette learned before exposure adjustments |
 
 ## Changelog
+
+### v0.8.8
+
+**New**
+- Nomos8kSC ×4 / MoSR super-resolution models with 2x, 3x and 4x upscaling
+- Nomos8kSC ×4 / MoSR sharpen models with independent Detail and Strength parameters
+- Limb and waist keypoints for portrait detection, with manual anchor correction
+- "Dark Gold" theme with redesigned icons and control states
+
+**Improved**
+- Comparison view and filmstrip re-arranged for faster switching
+- Color panel regrouped into shadows / midtones / highlights
+- GPU inference scheduling optimized, shortening wait times for large images
+- Tool panel indentation and scrolling tuned
+
+**Fixed**
+- Fixed portrait region misalignment in complex poses
+- Fixed preview thumbnail refresh lag at high magnification
+- Fixed sharpen preview and export mismatch on some machines
+- Fixed low contrast on some sliders in the dark theme
 
 ### v0.8.6
 
@@ -269,7 +276,8 @@ Masks cover subject, sky, background and brush, plus linear, radial, luminance a
 ### AI processing
 - Unified AI panel for denoise, sharpen and upscale
 - AI denoise runs mainly on the GPU backend, with automatic device detection and CPU fallback
-- AI upscaling ships Real-ESRGAN x4plus and BSRGAN, 2× / 3× / 4×, with tiled inference to cap VRAM
+- AI super resolution uses the Nomos8kSC ×4 and Nomos2 HQ Mod4 ×4 (high precision) models, with 2x / 3x / 4x scales
+- AI sharpen uses the Nomos8kSC ×4 / MoSR models with independent Detail and Strength sliders, matched automatically after upscaling
 - Upscaled results are written as 16-bit TIFF linear copies next to the original and auto-stacked
 
 ### RAW editing
@@ -280,7 +288,7 @@ Masks cover subject, sky, background and brush, plus linear, radial, luminance a
 ### Portrait and liquify
 - **Landmark calibration**: 68 landmarks plus 3 hairline points, draggable; feature points anchor while the rest move elastically
 - **Multi-person editing**: per-person Face n / Body n targets with independently stored parameters
-- **Body detection**: automatically locates hands, waist and legs, and holds up when seated, with arms raised, or walking
+- **Body detection**: limb and waist keypoints with manual anchor correction for accurate regional adjustments in complex poses
 - **Liquify**: push, pull, bloat and pinch brushes stay responsive at high resolution
 
 ### Skin retouch and tone
@@ -331,12 +339,12 @@ Masks cover subject, sky, background and brush, plus linear, radial, luminance a
 <tr>
 <td>
 
-**Baidu Netdisk (recommended)**: [DARKRAW 0.8.6 download](https://pan.baidu.com/s/1xMPHRomFQYuohKH1HwP_pw?pwd=jiet), code: `jiet`
+**Baidu Netdisk (recommended)**: [DARKRAW 0.8.8 download](https://pan.baidu.com/s/1xMPHRomFQYuohKH1HwP_pw?pwd=jiet), code: `jiet`
 
-- `DARKRAW-0.8.6-macOS-arm64.zip` (macOS Apple Silicon)
-- `DARKRAW-0.8.6-win-x64.zip` (Windows x64)
+- `DARKRAW-0.8.8-macOS-arm64.zip` (macOS Apple Silicon)
+- `DARKRAW-0.8.8-win-x64.zip` (Windows x64)
 
-**GitHub Releases**: [v0.8.6 assets](../../releases/tag/v0.8.6) (GitHub access required)
+**GitHub Releases**: [v0.8.8 assets](../../releases/tag/v0.8.8) (GitHub access required)
 
 </td>
 </tr>
@@ -344,7 +352,7 @@ Masks cover subject, sky, background and brush, plus linear, radial, luminance a
 
 ### Windows (x64)
 
-1. Download `DARKRAW-0.8.6-win-x64.zip`
+1. Download `DARKRAW-0.8.8-win-x64.zip`
 2. Extract it to any folder (a non-system drive is recommended)
 3. Double-click `DARKRAW.exe` to run
 
@@ -354,7 +362,7 @@ Portable — no installation and no extra runtimes required. If SmartScreen bloc
 
 > M-series chips only. Intel Macs are not supported yet.
 
-1. Download and extract `DARKRAW-0.8.6-macOS-arm64.zip`
+1. Download and extract `DARKRAW-0.8.8-macOS-arm64.zip`
 2. Drag DARKRAW into the Applications folder
 3. If macOS warns that the developer cannot be verified on first launch, go to System Settings → Privacy & Security and click "Open Anyway" once
 
