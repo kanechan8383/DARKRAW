@@ -364,7 +364,9 @@ Portable — no installation and no extra runtimes required. If SmartScreen bloc
 
 1. Download and extract `DARKRAW-0.8.8-macOS-arm64.zip`
 2. Drag DARKRAW into the Applications folder
-3. If macOS warns that the developer cannot be verified on first launch, go to System Settings → Privacy & Security and click "Open Anyway" once
+3. If macOS blocks the first launch, go to System Settings → Privacy & Security, find the blocked DARKRAW entry and click "Open Anyway" once
+
+<img src="docs/macos-open-anyway.jpg" alt="System Settings → Privacy & Security → Open Anyway" width="640">
 
 ## System requirements
 
