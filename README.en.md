@@ -11,7 +11,7 @@
 
 *Fast RAW editing · AI denoise / sharpen / upscale · Liquify · Skin retouch · Color grading — built in pure Rust*
 
-![Version](https://img.shields.io/badge/version-0.8.8-4b8bf5)
+![Version](https://img.shields.io/badge/version-0.9.0-4b8bf5)
 ![Platform](https://img.shields.io/badge/platform-Windows%20x64%20%7C%20macOS%20(Apple%20Silicon)-lightgrey)
 ![Rust](https://img.shields.io/badge/built%20with-Rust-orange)
 
@@ -29,40 +29,29 @@ The 0.8 series brings AI into that workflow: a unified AI panel handles denoise,
 
 Speed is the first priority: multi-core scheduling and the graphics pipeline are tuned for real retouching workloads, and on most hardware they will saturate the available compute, keeping color grading and liquify feedback as close to real time as possible.
 
-> From 0.1 to 0.8.8, the entire project has been developed by me alone.
+> From 0.1 to 0.9.0, the entire project has been developed by me alone.
 
-## What's new in 0.8.8
+## What's new in 0.9.0
 
-0.8.8 "Dark Gold" rebuilds the visual language, moves AI sharpen and AI super resolution to the Nomos8kSC and MoSR model pair, and adds limb and waist keypoints with manual correction to portrait detection. This release focuses on stability and detail fixes.
+0.9.0 focuses on three upgrades: steadier AI super resolution and sharpen, export colors that match what you see, and new blemish removal for a smoother repair workflow.
 
-### 1. Rebuilt interface: "Dark Gold"
+### 1. Steadier AI super resolution / sharpen
 
-Every icon and control has been redrawn: a deep black base with restrained gold highlights, less decoration and stronger hierarchy; tool panels, comparison view and filmstrip are re-arranged so attention stays on the image. The new color system pairs a dark base with restrained gold accents; the comparison workflow uses side-by-side original and result views; the color panel groups the shadows / midtones / highlights wheels and sliders in one place; a bottom filmstrip makes culling faster.
+You can now choose which graphics card DARKRAW uses in Settings; on multi-GPU machines AI upscale and sharpen no longer pick the wrong card and fail, and if an individual step fails it automatically falls back to CPU so exports keep going.
 
-<img src="docs/screenshots/0.8.8/01-dark-gold-ui.jpg" alt="Dark Gold interface and color panel" width="100%">
+### 2. Export colors as you see them
 
-### 2. Limb and waist detection and correction
+Export adds a "Match the preview (P3 look)" option: it reuses the on-screen preview colors with no second conversion, so exports are no longer greenish; files carry the correct P3 color tag and look consistent across devices.
 
-Portrait detection now covers the whole body: limbs and waist gain keypoint detection and manual correction, so local adjustments stay reliable in seated, crossed-leg and arm-occluded poses. Yellow control boxes and anchors show the detected regions; if automatic detection is off the mark, drag the anchors or use the correction brush; face, skin and body each form their own group with independent parameters.
+### 3. Blemish removal · smoother repair
 
-<img src="docs/screenshots/0.8.8/02-body-mask.jpg" alt="Portrait detection with limb and waist anchor correction" width="100%">
+New Blemish tool: click a blemish to remove it — no brushing or source picking needed, as surrounding pixels fill it in. Size is adjustable with an upper limit so one stray click cannot cover a large area. Repair / Clone / Blemish are managed separately, with independent marker toggles and deletes.
 
-### 3. AI sharpen updated: Nomos8kSC and MoSR
-
-Sharpen moves to the Nomos8kSC and MoSR model pair. Compared with classic sharpening, the new models separate subject detail from skin so clarity rises while noise and halos stay suppressed: detail enhancement and edge sharpening are separate, with independent Detail and Strength sliders; smart subject detection prioritizes features and contours so skin is not over-sharpened; after upscaling, sharpen strength is matched automatically.
-
-<img src="docs/screenshots/0.8.8/03-ai-sharpen.jpg" alt="AI sharpen detail and strength panel" width="100%">
-
-### 4. AI super resolution upgraded: Nomos8kSC and MoSR
-
-AI super resolution switches to a new model pair: Nomos8kSC rebuilds high-frequency detail and edges while MoSR focuses on texture transitions and coherence. Choose between Nomos8kSC ×4 and Nomos2 HQ Mod4 ×4 (high precision) as needed, with 2x / 3x / 4x scales; GPU-accelerated inference makes 4x preview and generation noticeably faster, and complex textures such as hair, fabric and leaf veins no longer smear.
-
-<img src="docs/screenshots/0.8.8/04-ai-superres.jpg" alt="AI super resolution Nomos8kSC / MoSR model selection" width="100%">
-
-## What's new across 0.8 (0.8.0 → 0.8.6)
+## What's new across 0.8 (0.8.0 → 0.8.8)
 
 | Update | Description |
 | --- | --- |
+| **Dark Gold theme** (0.8.8) | New color system with redesigned icons and control states; AI sharpen and super resolution move to the Nomos8kSC and MoSR model pair; limb and waist keypoints with manual correction for portrait detection |
 | **Makeup and eye detail** (0.8.6) | 12 makeup categories with 10+ theme looks, 8 lip shades and 8 pupil tones, four studio catchlight presets, rebuilt natural catchlight, mask feathering and manual liquify brushes |
 | **Unified AI panel** | Denoise, sharpen and upscale live in one panel, each with its own toggle and instant preview |
 | **AI upscaling** | Real-ESRGAN x4plus and BSRGAN built in, 2× / 3× / 4×; tiled inference caps VRAM peaks, and results are written as 16-bit TIFF linear copies and auto-stacked |
@@ -75,6 +64,22 @@ AI super resolution switches to a new model pair: Nomos8kSC rebuilds high-freque
 | **Color Clone** (0.8.0) | Learns a palette from any reference photo, 9 nameable slots, palette learned before exposure adjustments |
 
 ## Changelog
+
+### v0.9.0
+
+**New**
+- Blemish tool: click a blemish to remove it with no brushing or source picking; adjustable size with an upper limit
+- New "Match the preview (P3 look)" export option: reuses the on-screen preview colors with no second conversion and tags files with the correct P3 profile
+- Choose which graphics card DARKRAW uses in Settings
+
+**Improved**
+- Repair / Clone / Blemish are managed separately, with independent marker toggles and deletes
+- Blemish size is adjustable with an upper limit, so a single stray click cannot cover a large area
+
+**Fixed**
+- Fixed AI upscale and sharpen picking the wrong card and failing on multi-GPU machines
+- Fixed an AI step failing and interrupting exports; it now falls back to CPU automatically
+- Fixed greenish exports: the new preview-matching export carries the correct P3 color tag and looks consistent across devices
 
 ### v0.8.8
 
@@ -276,6 +281,7 @@ Masks cover subject, sky, background and brush, plus linear, radial, luminance a
 ### AI processing
 - Unified AI panel for denoise, sharpen and upscale
 - AI denoise runs mainly on the GPU backend, with automatic device detection and CPU fallback
+- Choose which graphics card DARKRAW uses in Settings; an AI step that fails falls back to CPU automatically so exports are not interrupted
 - AI super resolution uses the Nomos8kSC ×4 and Nomos2 HQ Mod4 ×4 (high precision) models, with 2x / 3x / 4x scales
 - AI sharpen uses the Nomos8kSC ×4 / MoSR models with independent Detail and Strength sliders, matched automatically after upscaling
 - Upscaled results are written as 16-bit TIFF linear copies next to the original and auto-stacked
@@ -290,6 +296,7 @@ Masks cover subject, sky, background and brush, plus linear, radial, luminance a
 - **Multi-person editing**: per-person Face n / Body n targets with independently stored parameters
 - **Body detection**: limb and waist keypoints with manual anchor correction for accurate regional adjustments in complex poses
 - **Liquify**: push, pull, bloat and pinch brushes stay responsive at high resolution
+- **Blemish removal**: click a blemish to remove it with no brushing or source picking, adjustable size with an upper limit; Repair / Clone / Blemish are managed separately
 
 ### Skin retouch and tone
 - Smart retouching that preserves skin texture and avoids the "plastic" look
@@ -318,6 +325,7 @@ Masks cover subject, sky, background and brush, plus linear, radial, luminance a
 - **Color Clone**: learn a palette from a reference photo, 9 nameable slots, skin protection
 - **HSL**: hue, saturation and luminance for each hue channel, with an eyedropper
 - **Color grading**: three independent wheels for shadows, midtones and highlights
+- **Match the preview (P3 look)**: export reuses the on-screen preview colors with the correct P3 color tag and no second conversion
 
 ### Light
 - **Backlight rebuilt**: subject, hair and background bloom in separate layers, face light and glow independently adjustable
@@ -339,12 +347,12 @@ Masks cover subject, sky, background and brush, plus linear, radial, luminance a
 <tr>
 <td>
 
-**Baidu Netdisk (recommended)**: [DARKRAW 0.8.8 download](https://pan.baidu.com/s/1xMPHRomFQYuohKH1HwP_pw?pwd=jiet), code: `jiet`
+**Baidu Netdisk (recommended)**: [DARKRAW 0.9.0 download](https://pan.baidu.com/s/1xMPHRomFQYuohKH1HwP_pw?pwd=jiet), code: `jiet`
 
-- `DARKRAW-0.8.8-macOS-arm64.zip` (macOS Apple Silicon)
-- `DARKRAW-0.8.8-win-x64.zip` (Windows x64)
+- `DARKRAW-0.9.0-macOS-arm64.zip` (macOS Apple Silicon)
+- `DARKRAW-0.9.0-win-x64.zip` (Windows x64)
 
-**GitHub Releases**: [v0.8.8 assets](../../releases/tag/v0.8.8) (GitHub access required)
+**GitHub Releases**: [v0.9.0 assets](../../releases/tag/v0.9.0) (GitHub access required)
 
 </td>
 </tr>
@@ -352,7 +360,7 @@ Masks cover subject, sky, background and brush, plus linear, radial, luminance a
 
 ### Windows (x64)
 
-1. Download `DARKRAW-0.8.8-win-x64.zip`
+1. Download `DARKRAW-0.9.0-win-x64.zip`
 2. Extract it to any folder (a non-system drive is recommended)
 3. Double-click `DARKRAW.exe` to run
 
@@ -362,7 +370,7 @@ Portable — no installation and no extra runtimes required. If SmartScreen bloc
 
 > M-series chips only. Intel Macs are not supported yet.
 
-1. Download and extract `DARKRAW-0.8.8-macOS-arm64.zip`
+1. Download and extract `DARKRAW-0.9.0-macOS-arm64.zip`
 2. Drag DARKRAW into the Applications folder
 3. If macOS blocks the first launch, go to System Settings → Privacy & Security, find the blocked DARKRAW entry and click "Open Anyway" once
 
